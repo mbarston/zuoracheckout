@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "arbbot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "ccxt>=4.0,<5.0",
+    "web3>=7.0,<8.0",
+    "uniswap-python>=0.7.0",
+    "aiohttp>=3.9,<4.0",
+    "pydantic>=2.0,<3.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+arbbot = "arbbot.cli:main"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
